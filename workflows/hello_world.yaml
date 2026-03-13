@@ -1,0 +1,28 @@
+name: hello_world
+version: "1.0"
+description: A simple workflow that greets the user
+entry_point: greet
+timeout: 300
+retry_on_failure: false
+max_retries: 3
+nodes:
+  - id: greet
+    type: llm
+    provider: openai
+    model: gpt-4-turbo
+    prompt: "Hello {{name}}! How are you today?"
+    depends_on: []
+    config:
+      temperature: 0.7
+      max_tokens: 100
+
+  - id: respond
+    type: llm
+    provider: openai
+    model: gpt-4-turbo
+    prompt: "The user said: {{greet.output}}. Write a friendly response."
+    depends_on:
+      - greet
+    config:
+      temperature: 0.7
+      max_tokens: 150
